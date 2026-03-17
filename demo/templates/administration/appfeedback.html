@@ -1,0 +1,63 @@
+{#{% extends 'administration/admin_home.html' %}#}
+{#{% block body %}#}
+{#    <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{#<table class="table">#}
+{#    <thead>#}
+{#        <tr>#}
+{#            <th>User</th>#}
+{#            <th>Job Provider</th>#}
+{#            <th>Feedback</th>#}
+{#            <th>Type</th>#}
+{#            <th>Date</th>#}
+{#        </tr>#}
+{#    </thead>#}
+{#    <tbody>#}
+{#        {% for feedback in feedbacks %}#}
+{#        <tr class="{% if feedback.type == 'Job Seeker' %}table-success{% else %}table-danger{% endif %}">#}
+{#            <td>{{ feedback.user }}</td>#}
+{#            <td>{{ feedback.job_provider }}</td>#}
+{#            <td>{{ feedback.feedback }}</td>#}
+{#            <td>{{ feedback.type }}</td>#}
+{#            <td>{{ feedback.date }}</td>#}
+{#        </tr>#}
+{#        {% endfor %}#}
+{#    </tbody>#}
+{#</table>#}
+{##}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+{% extends 'administration/admin_home.html' %}
+{% block body %}
+
+<table class="table">
+
+        <tr>
+            <th>User</th>
+{#            <th>Job Provider</th>#}
+            <th>Feedback</th>
+            <th>Type</th>
+            <th>Date</th>
+        </tr>
+
+    <tbody>
+        {% for feedback in feedbacks %}
+        <tr>
+            <td>{{ feedback.user }}</td>
+{#            <td>{{ feedback.LOGIN.user_name }}</td>#}
+            <td>{{ feedback.feedback }}</td>
+            <td>{{ feedback.type }}</td>
+            <td>{{ feedback.date }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
+

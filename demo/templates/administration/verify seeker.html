@@ -1,0 +1,43 @@
+{% extends 'administration/admin_home.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<table class="table">
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Qualification</th>
+    <th>Experience</th>
+    <th>Age &nbsp;</th>
+      <th>Proof</th>
+      <th>Photo</th>
+      <th>Status</th>
+  </tr>
+    {% for i in data %}
+  <tr>
+    <td>{{ i.name }}&nbsp;</td>
+    <td>{{ i.email }}&nbsp;</td>
+    <td>{{ i.phone }}&nbsp;</td>
+    <td>{{ i.qualification}}&nbsp;</td>
+    <td>{{ i.experience}}&nbsp;</td>
+      <td>{{ i.age }}</td>
+      <td><a href="{{ i.proof.url }}">Proof</a> </td>
+      <td><img src="{{ i.photo.url }}" width="200px" height="200px"></td>
+      <td>{{ i.status }}</td>
+    <td><a href="/block_seeker/{{ i.LOGIN.id }}">Block</a>
+    <td><a href="/unblock_seeker/{{ i.LOGIN.id }}">Unblock</a>
+{#	<a href="#">Upload</a></td>#}
+  </tr>
+    {% endfor %}
+
+</table>
+</body>
+</html>
+{% endblock %}

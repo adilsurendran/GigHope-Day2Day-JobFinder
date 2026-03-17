@@ -1,0 +1,38 @@
+{% extends 'administration/admin_home.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<table class="table">
+  <tr>
+    <th>User</th>
+    <th>Job description </th>
+    <th>Status </th>
+      <th>No of vaccancy</th>
+    <th>Salary</th>
+    <th>Date</th>
+    <th>Time</th>
+  </tr>
+    {% for i in data %}
+
+  <tr>
+
+    <td>{{ i.JOB_PROVIDERS.name }}&nbsp;</td>
+
+    <td>&nbsp;{{ i.jobdescription }}</td>
+    <td>&nbsp;{{ i.status }}</td>
+    <td>&nbsp;{{ i.noof_vaccancy }}</td>
+    <td>{{ i.salary }}&nbsp;</td>
+    <td>{{ i.datefrom }}&nbsp;</td>
+    <td>{{ i.jobtimefrom }}&nbsp;</td>
+  </tr>
+    {% endfor %}
+</table>
+</body>
+</html>
+{% endblock %}

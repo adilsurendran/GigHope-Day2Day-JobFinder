@@ -1,0 +1,65 @@
+{% extends 'administration/admin_home.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<table class="table">
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Location</th>
+    <th>Address</th>
+      <th>Licence</th>
+    <th>Status&nbsp;</th>
+    <th>Action</th>
+      <th></th>
+  </tr>
+    {% for i in data %}
+  <tr>
+{#    <td><img src="{{ i.license.url }}" width="100" height="100"/> </td>#}
+    <td>{{ i.name }}&nbsp;</td>
+    <td>{{ i.email }}&nbsp;</td>
+    <td>{{ i.phone }}&nbsp;</td>
+    <td>{{ i.lattitude }}{{ i.longitude }}&nbsp;</td>
+    <td>{{ i.place }}<br>{{ i.pin }}</td>
+
+
+{#  <td><img src="{{ i.license.url }}" width="100" height="100"/> </td>#}
+
+    <td><a href="{{ i.license.url }}">licence</a></td>
+    <td>
+
+        {{ i.status }}<br>
+
+        &nbsp;</td>
+  <td>{{ i.LOGIN.type }}</td>
+
+    <td>
+        {% if i.LOGIN.type == 'jobprovider' %}
+        <a href="/block_provider/{{ i.LOGIN.id }}" class="btn btn-danger">Block</a>
+
+        {% elif i.LOGIN.type == 'block' %}
+            <a href="/unblock_provider/{{ i.LOGIN.id }}" class="btn btn-info">Unblock</a>
+        {% else %}
+
+
+
+
+        <a href="/accept_job_provider/{{ i.LOGIN.id }}" class="btn btn-info">Accept</a>
+      <a href="/reject_job_provider/{{ i.LOGIN.id }}" class="btn btn-danger">Reject</a>
+        {% endif %}
+
+{#	<a href="#">Upload</a></td>#}
+  </tr>
+    {% endfor %}
+
+</table>
+</body>
+</html>
+{% endblock %}
